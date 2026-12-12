@@ -121,37 +121,12 @@
     (function () {
       const form = document.getElementById('registerForm');
       form.addEventListener('submit', function (e) {
-        const pass = document.getElementById('password').value;
-        const confirm = document.getElementById('confirmPass').value;
-
-        // Validasi Bootstrap
         if (!form.checkValidity()) {
           e.preventDefault();
           e.stopPropagation();
           form.classList.add('was-validated');
           return;
         }
-
-        // Cek konfirmasi password
-        if (pass !== confirm) {
-          e.preventDefault();
-          e.stopPropagation();
-          Swal.fire({
-            title: 'Oops!',
-            text: 'Konfirmasi kata sandi tidak cocok!',
-            icon: 'error',
-            confirmButtonColor: '#b71c1c'
-          });
-          return;
-        }
-
-        // Jika valid, tampilkan alert sukses (sementara)
-        Swal.fire({
-          title: 'Berhasil!',
-          text: 'Pendaftaran berhasil! (Simulasi)',
-          icon: 'success',
-          confirmButtonColor: '#b71c1c'
-        });
       });
     })();
   </script>

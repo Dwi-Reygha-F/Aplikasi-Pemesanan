@@ -92,8 +92,9 @@ $query = mysqli_query($koneksi, "SELECT * FROM data_pemesanan WHERE id_cust='$id
                                     <td>" . date('d-m-Y', strtotime($row['tanggal_pemesanan'])) . "</td>
                                     <td>
                                         <span class='badge 
-                                            " . ($row['validasi'] == 'Selesai' ? 'bg-success' : 
-                                                ($row['validasi'] == 'Proses' ? 'bg-warning text-dark' : 'bg-secondary')) . "'>
+                                            " . ($row['validasi'] == 'Pesanan Sudah Di Ambil' ? 'bg-success' : 
+                                                ($row['validasi'] == 'Pesanan Sudah Di Validasi' ? 'bg-info' : 
+                                                ($row['validasi'] == 'Pesanan Siap Di Ambil' ? 'bg-primary' : 'bg-warning text-dark'))) . "'>
                                             {$row['validasi']}
                                         </span>
                                     </td>

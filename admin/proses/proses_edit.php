@@ -7,10 +7,15 @@ $email = $_POST['email'];
 $password = $_POST['password'];
 
 if (!empty($password)) {
-    mysqli_query($koneksi, "UPDATE akun SET nama='$nama', email='$email', password='$password' WHERE id='$id'");
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+    $stmt = mysqli_prepare($koneksi, "UPDATE akun SET nama=?, email=?, password=? WHERE id=?");
+    mysqli_stmt_bind_param($stmt, "sssi", $nama, $email, $hashedPassword, $id);
 } else {
-    mysqli_query($koneksi, "UPDATE akun SET nama='$nama', email='$email' WHERE id='$id'");
+    $stmt = mysqli_prepare($koneksi, "UPDATE akun SET nama=?, email=? WHERE id=?");
+    mysqli_stmt_bind_param($stmt, "ssi", $nama, $email, $id);
 }
+mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
 
 header("Location: ../akun.php");
 ?>

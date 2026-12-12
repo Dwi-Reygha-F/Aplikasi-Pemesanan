@@ -125,7 +125,8 @@
                         <td>
                           <span class='badge ";
                                             if ($row['validasi'] == 'Menunggu Validasi Admin') echo "badge-warning";
-                                            elseif ($row['validasi'] == 'Pesanan Siap Di Ambil') echo "badge-info";
+                                               elseif ($row['validasi'] == 'Pesanan Sudah Di Validasi') echo "badge-info";
+                                            elseif ($row['validasi'] == 'Pesanan Siap Di Ambil') echo "badge-primary";
                                             elseif ($row['validasi'] == 'Pesanan Sudah Di Ambil') echo "badge-success";
                                             else echo "badge-secondary";
                                             echo "'>{$row['validasi']}</span>
@@ -152,6 +153,7 @@
                                   <label>Status Validasi</label>
                                   <select name='validasi' class='form-control' required>
                                     <option value='Menunggu Validasi Admin' " . ($row['validasi'] == 'Menunggu Validasi Admin' ? 'selected' : '') . ">Menunggu Validasi Admin</option>
+                                    <option value='Pesanan Sudah Di Validasi' " . ($row['validasi'] == 'Pesanan Sudah Di Validasi' ? 'selected' : '') . ">Pesanan Sudah Di Validasi</option>
                                     <option value='Pesanan Siap Di Ambil' " . ($row['validasi'] == 'Pesanan Siap Di Ambil' ? 'selected' : '') . ">Pesanan Siap Di Ambil</option>
                                     <option value='Pesanan Sudah Di Ambil' " . ($row['validasi'] == 'Pesanan Sudah Di Ambil' ? 'selected' : '') . ">Pesanan Sudah Di Ambil</option>
                                   </select>

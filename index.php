@@ -82,11 +82,10 @@
       <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
 
         <div class="carousel-item active">
-          <img src="assets/img/hero-carousel/hero-carousel-1.jpg" alt="">
+          <img src="img/dahboard.jpg" alt="">
           <div class="carousel-container">
             <h2>Welcome To Bimbob Printing<br></h2>
             <p>Menyediakan layanan cetak lengkap untuk berbagai kebutuhan, mulai dari banner, printing, laminating, hingga stiker. Kami berkomitmen menghadirkan hasil yang rapi, presisi, dan memuaskan di setiap cetakan.</p>
-            <a href="#featured-services" class="btn-get-started">Get Started</a>
           </div>
         </div><!-- End Carousel Item -->
 

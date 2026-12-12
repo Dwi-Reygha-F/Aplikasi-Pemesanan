@@ -94,6 +94,9 @@ CREATE TABLE `data_pemesanan` (
   `jenis_pembayaran` varchar(123) NOT NULL,
   `bukti_pembayaran` varchar(123) NOT NULL,
   `total_harga` int(123) NOT NULL,
+  `finishing` varchar(50) DEFAULT NULL,
+  `laminasi` varchar(50) DEFAULT NULL,
+  `cutting` varchar(50) DEFAULT NULL,
   `validasi` varchar(231) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -181,6 +184,14 @@ ALTER TABLE `data_barang`
 --
 ALTER TABLE `data_pemesanan`
   MODIFY `id` int(123) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- Tambahan kolom untuk opsi finishing/laminasi/cutting
+--
+ALTER TABLE `data_pemesanan`
+  ADD COLUMN IF NOT EXISTS `finishing` VARCHAR(50) DEFAULT NULL AFTER `total_harga`,
+  ADD COLUMN IF NOT EXISTS `laminasi` VARCHAR(50) DEFAULT NULL AFTER `finishing`,
+  ADD COLUMN IF NOT EXISTS `cutting` VARCHAR(50) DEFAULT NULL AFTER `laminasi`;
 
 --
 -- AUTO_INCREMENT untuk tabel `rating`

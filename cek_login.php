@@ -2,7 +2,6 @@
 session_start();
 include 'koneksi.php';
 
-// Pastikan method POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: login.php');
     exit;
@@ -16,29 +15,26 @@ if ($email === '' || $password === '') {
     exit;
 }
 
-// Query akun
 $query = "SELECT id, nama, email, password, sebagai FROM akun WHERE email = ? LIMIT 1";
 if ($stmt = mysqli_prepare($koneksi, $query)) {
     mysqli_stmt_bind_param($stmt, "s", $email);
     mysqli_stmt_execute($stmt);
-    mysqli_stmt_bind_result($stmt, $id, $nama, $db_email, $db_password, $sebagai);
-    $found = mysqli_stmt_fetch($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
 
-    if ($found) {
-        // Login berhasil (tanpa hash)
-        if ($password === $db_password) {
+    if ($user) {
+        if (password_verify($password, $user['password'])) {
             session_regenerate_id(true);
-            $_SESSION['id'] = $id;
-            $_SESSION['nama'] = $nama;
-            $_SESSION['email'] = $db_email;
-            $_SESSION['sebagai'] = $sebagai;
+            $_SESSION['id'] = $user['id'];
+            $_SESSION['nama'] = $user['nama'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['sebagai'] = $user['sebagai'];
 
-            // Tentukan arah redirect
-            if ($sebagai === 'cust') {
+            if ($user['sebagai'] === 'cust') {
                 echo "<script>window.location.href = 'index.php';</script>";
                 exit;
-            } elseif ($sebagai === 'user') {
+            } elseif ($user['sebagai'] === 'user') {
                 echo "<script>window.location.href = 'admin/index.php';</script>";
                 exit;
             } else {

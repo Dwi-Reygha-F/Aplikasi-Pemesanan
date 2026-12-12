@@ -7,18 +7,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $password = trim($_POST['password']);
   $sebagai = trim($_POST['sebagai']);
 
-  $nama = mysqli_real_escape_string($koneksi, $nama);
-  $email = mysqli_real_escape_string($koneksi, $email);
-  $password = mysqli_real_escape_string($koneksi, $password);
-
-  $cekEmail = mysqli_query($koneksi, "SELECT * FROM akun WHERE email='$email'");
-  
   echo "<!doctype html><html><head>
         <meta charset='utf-8'>
         <script src='https://cdn.jsdelivr.net/npm/sweetalert2@11'></script>
         </head><body>";
 
-  if (mysqli_num_rows($cekEmail) > 0) {
+  $stmt = mysqli_prepare($koneksi, "SELECT id FROM akun WHERE email = ?");
+  mysqli_stmt_bind_param($stmt, "s", $email);
+  mysqli_stmt_execute($stmt);
+  mysqli_stmt_store_result($stmt);
+
+  if (mysqli_stmt_num_rows($stmt) > 0) {
+    mysqli_stmt_close($stmt);
     echo "<script>
       Swal.fire({
         title: 'Email Sudah Terdaftar!',
@@ -30,8 +30,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       });
     </script>";
   } else {
-    $query = "INSERT INTO akun (nama, email, password, sebagai) VALUES ('$nama', '$email', '$password', '$sebagai')";
-    if (mysqli_query($koneksi, $query)) {
+    mysqli_stmt_close($stmt);
+
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+
+    $stmt = mysqli_prepare($koneksi, "INSERT INTO akun (nama, email, password, sebagai) VALUES (?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "ssss", $nama, $email, $hashedPassword, $sebagai);
+
+    if (mysqli_stmt_execute($stmt)) {
       echo "<script>
         Swal.fire({
           title: 'Berhasil!',
@@ -54,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
       </script>";
     }
+    mysqli_stmt_close($stmt);
   }
 
   echo "</body></html>";

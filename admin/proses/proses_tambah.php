@@ -6,6 +6,12 @@ $email = $_POST['email'];
 $password = $_POST['password'];
 $sebagai = $_POST['sebagai'];
 
-mysqli_query($koneksi, "INSERT INTO akun (nama, email, password, sebagai) VALUES ('$nama', '$email', '$password', '$sebagai')");
+$hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+
+$stmt = mysqli_prepare($koneksi, "INSERT INTO akun (nama, email, password, sebagai) VALUES (?, ?, ?, ?)");
+mysqli_stmt_bind_param($stmt, "ssss", $nama, $email, $hashedPassword, $sebagai);
+mysqli_stmt_execute($stmt);
+mysqli_stmt_close($stmt);
+
 header("Location: ../akun.php");
 ?>

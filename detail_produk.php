@@ -52,8 +52,12 @@
 
             // Ambil data produk berdasarkan ID
             $id = $_GET['id'];
-            $query = mysqli_query($koneksi, "SELECT * FROM data_barang WHERE id_barang='$id'");
-            $produk = mysqli_fetch_assoc($query);
+            $stmt = mysqli_prepare($koneksi, "SELECT * FROM data_barang WHERE id_barang=?");
+            mysqli_stmt_bind_param($stmt, "i", $id);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+            $produk = mysqli_fetch_assoc($result);
+            mysqli_stmt_close($stmt);
 
             // Ambil nama customer dari session
             $nama_cust = $_SESSION['nama'];

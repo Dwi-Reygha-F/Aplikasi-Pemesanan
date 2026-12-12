@@ -1,16 +1,5 @@
 <?php
-// Aktifkan error reporting
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-// Buat log file kalau ada error
-function logError($message) {
-    $logFile = __DIR__ . '/chart_error_log.txt';
-    file_put_contents($logFile, "[" . date('Y-m-d H:i:s') . "] " . $message . "\n", FILE_APPEND);
-}
-
-include '../koneksi.php'; // pastikan path koneksi benar
+include '../koneksi.php';
 
 // Hitung jumlah pesanan per jenis barang (bukan jumlah_barang)
 $query = "
@@ -23,17 +12,12 @@ $query = "
 
 $result = $koneksi->query($query);
 
-// Cek error query
 if (!$result) {
-    $errorMsg = "Query gagal: " . $koneksi->error;
-    logError($errorMsg);
-    echo json_encode(["error" => $errorMsg]);
+    echo json_encode([]);
     exit;
 }
 
-// Cek kalau data kosong
 if ($result->num_rows == 0) {
-    logError("Tidak ada data ditemukan untuk chart penjualan.");
     echo json_encode([]);
     exit;
 }
